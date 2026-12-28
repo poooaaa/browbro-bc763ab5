@@ -44,6 +44,28 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Headers the original simple brow server set on every response.
+function withSecurityHeaders(request: Request, response: Response): Response {
+  const path = new URL(request.url).pathname;
+  let out = response;
+  try {
+    out.headers.set("X-Content-Type-Options", "nosniff");
+  } catch {
+    out = new Response(response.body, response);
+    out.headers.set("X-Content-Type-Options", "nosniff");
+  }
+  out.headers.set("Referrer-Policy", "no-referrer");
+  out.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet, noimageindex");
+  out.headers.set(
+    "Permissions-Policy",
+    "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  );
+  if (path === "/" || path.endsWith(".html")) {
+    out.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+  }
+  return out;
+}
+
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
 // CompressionStream) or set content-encoding here or in a server route: the body gets encoded
 // twice and renders garbled.
@@ -52,7 +74,7 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return withSecurityHeaders(request, await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

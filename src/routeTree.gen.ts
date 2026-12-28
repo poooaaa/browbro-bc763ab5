@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiFaviconRouteImport } from './routes/api/favicon'
+import { Route as ApiImgRouteImport } from './routes/api/img'
+import { Route as ApiOgRouteImport } from './routes/api/og'
+import { Route as ApiSearchRouteImport } from './routes/api/search'
+import { Route as ApiSuggestRouteImport } from './routes/api/suggest'
+import { Route as ApiSettingsLockRouteImport } from './routes/api/settings.lock'
+import { Route as ApiSettingsSetupRouteImport } from './routes/api/settings.setup'
+import { Route as ApiSettingsStatusRouteImport } from './routes/api/settings.status'
+import { Route as ApiSettingsVerifyRouteImport } from './routes/api/settings.verify'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiFaviconRoute = ApiFaviconRouteImport.update({
+  id: '/api/favicon',
+  path: '/api/favicon',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiImgRoute = ApiImgRouteImport.update({
+  id: '/api/img',
+  path: '/api/img',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiOgRoute = ApiOgRouteImport.update({
+  id: '/api/og',
+  path: '/api/og',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSearchRoute = ApiSearchRouteImport.update({
+  id: '/api/search',
+  path: '/api/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSuggestRoute = ApiSuggestRouteImport.update({
+  id: '/api/suggest',
+  path: '/api/suggest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSettingsLockRoute = ApiSettingsLockRouteImport.update({
+  id: '/api/settings/lock',
+  path: '/api/settings/lock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSettingsSetupRoute = ApiSettingsSetupRouteImport.update({
+  id: '/api/settings/setup',
+  path: '/api/settings/setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSettingsStatusRoute = ApiSettingsStatusRouteImport.update({
+  id: '/api/settings/status',
+  path: '/api/settings/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSettingsVerifyRoute = ApiSettingsVerifyRouteImport.update({
+  id: '/api/settings/verify',
+  path: '/api/settings/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/favicon': typeof ApiFaviconRoute
+  '/api/img': typeof ApiImgRoute
+  '/api/og': typeof ApiOgRoute
+  '/api/search': typeof ApiSearchRoute
+  '/api/suggest': typeof ApiSuggestRoute
+  '/api/settings/lock': typeof ApiSettingsLockRoute
+  '/api/settings/setup': typeof ApiSettingsSetupRoute
+  '/api/settings/status': typeof ApiSettingsStatusRoute
+  '/api/settings/verify': typeof ApiSettingsVerifyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/favicon': typeof ApiFaviconRoute
+  '/api/img': typeof ApiImgRoute
+  '/api/og': typeof ApiOgRoute
+  '/api/search': typeof ApiSearchRoute
+  '/api/suggest': typeof ApiSuggestRoute
+  '/api/settings/lock': typeof ApiSettingsLockRoute
+  '/api/settings/setup': typeof ApiSettingsSetupRoute
+  '/api/settings/status': typeof ApiSettingsStatusRoute
+  '/api/settings/verify': typeof ApiSettingsVerifyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/favicon': typeof ApiFaviconRoute
+  '/api/img': typeof ApiImgRoute
+  '/api/og': typeof ApiOgRoute
+  '/api/search': typeof ApiSearchRoute
+  '/api/suggest': typeof ApiSuggestRoute
+  '/api/settings/lock': typeof ApiSettingsLockRoute
+  '/api/settings/setup': typeof ApiSettingsSetupRoute
+  '/api/settings/status': typeof ApiSettingsStatusRoute
+  '/api/settings/verify': typeof ApiSettingsVerifyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/favicon'
+    | '/api/img'
+    | '/api/og'
+    | '/api/search'
+    | '/api/suggest'
+    | '/api/settings/lock'
+    | '/api/settings/setup'
+    | '/api/settings/status'
+    | '/api/settings/verify'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/favicon'
+    | '/api/img'
+    | '/api/og'
+    | '/api/search'
+    | '/api/suggest'
+    | '/api/settings/lock'
+    | '/api/settings/setup'
+    | '/api/settings/status'
+    | '/api/settings/verify'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/favicon'
+    | '/api/img'
+    | '/api/og'
+    | '/api/search'
+    | '/api/suggest'
+    | '/api/settings/lock'
+    | '/api/settings/setup'
+    | '/api/settings/status'
+    | '/api/settings/verify'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiFaviconRoute: typeof ApiFaviconRoute
+  ApiImgRoute: typeof ApiImgRoute
+  ApiOgRoute: typeof ApiOgRoute
+  ApiSearchRoute: typeof ApiSearchRoute
+  ApiSuggestRoute: typeof ApiSuggestRoute
+  ApiSettingsLockRoute: typeof ApiSettingsLockRoute
+  ApiSettingsSetupRoute: typeof ApiSettingsSetupRoute
+  ApiSettingsStatusRoute: typeof ApiSettingsStatusRoute
+  ApiSettingsVerifyRoute: typeof ApiSettingsVerifyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/favicon': {
+      id: '/api/favicon'
+      path: '/api/favicon'
+      fullPath: '/api/favicon'
+      preLoaderRoute: typeof ApiFaviconRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/img': {
+      id: '/api/img'
+      path: '/api/img'
+      fullPath: '/api/img'
+      preLoaderRoute: typeof ApiImgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/og': {
+      id: '/api/og'
+      path: '/api/og'
+      fullPath: '/api/og'
+      preLoaderRoute: typeof ApiOgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/search': {
+      id: '/api/search'
+      path: '/api/search'
+      fullPath: '/api/search'
+      preLoaderRoute: typeof ApiSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/suggest': {
+      id: '/api/suggest'
+      path: '/api/suggest'
+      fullPath: '/api/suggest'
+      preLoaderRoute: typeof ApiSuggestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/settings/lock': {
+      id: '/api/settings/lock'
+      path: '/api/settings/lock'
+      fullPath: '/api/settings/lock'
+      preLoaderRoute: typeof ApiSettingsLockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/settings/setup': {
+      id: '/api/settings/setup'
+      path: '/api/settings/setup'
+      fullPath: '/api/settings/setup'
+      preLoaderRoute: typeof ApiSettingsSetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/settings/status': {
+      id: '/api/settings/status'
+      path: '/api/settings/status'
+      fullPath: '/api/settings/status'
+      preLoaderRoute: typeof ApiSettingsStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/settings/verify': {
+      id: '/api/settings/verify'
+      path: '/api/settings/verify'
+      fullPath: '/api/settings/verify'
+      preLoaderRoute: typeof ApiSettingsVerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiFaviconRoute: ApiFaviconRoute,
+  ApiImgRoute: ApiImgRoute,
+  ApiOgRoute: ApiOgRoute,
+  ApiSearchRoute: ApiSearchRoute,
+  ApiSuggestRoute: ApiSuggestRoute,
+  ApiSettingsLockRoute: ApiSettingsLockRoute,
+  ApiSettingsSetupRoute: ApiSettingsSetupRoute,
+  ApiSettingsStatusRoute: ApiSettingsStatusRoute,
+  ApiSettingsVerifyRoute: ApiSettingsVerifyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

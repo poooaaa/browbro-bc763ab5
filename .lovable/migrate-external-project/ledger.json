@@ -1,0 +1,10 @@
+[
+  {"capability":"code: single-page vanilla UI (index.html inline script)","source":"github poooaaa/browbro","outcome":"migrate","status":"pending","next_action":"verify in browser"},
+  {"capability":"loading indicator","source":"user request","outcome":"replace with @alerix/m3-loading-indicator","status":"pending","next_action":"verify in browser"},
+  {"capability":"public endpoints: /api/suggest, /api/search, /api/og, /api/favicon, /api/img, /api/settings/*","source":"server.ts (Express)","outcome":"migrate to server routes","status":"pending","next_action":"verify"},
+  {"capability":"schema / records / auth identities","source":"none in source","outcome":"not applicable","status":"verified","next_action":""},
+  {"capability":"in-memory rate limits, auth lockout and caches","source":"server.ts","outcome":"dropped: server keeps no memory between requests; HTTP cache headers kept","status":"accepted-by-platform-limit","next_action":"tell user"},
+  {"capability":"settings password","source":"server.ts","outcome":"stateless signed tokens; permanent only with SETTINGS_PASSCODE secret","status":"pending","next_action":"user may add SETTINGS_PASSCODE"},
+  {"capability":"secrets: CYBER_API_KEY, SETTINGS_PASSCODE","source":".env.example","outcome":"optional; key can be entered in #setting","status":"pending","next_action":"user may add secrets"},
+  {"capability":"security headers, robots.txt disallow","source":"server.ts","outcome":"migrate","status":"pending","next_action":"verify"}
+]

@@ -1,23 +1,41 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const DEFAULT_LOGO = "https://i.ibb.co.com/BKcrVVYG/Gemini-Generated-Image-d60f713272b28a9c.jpg";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "simple brow" },
+      { name: "description", content: "Simple lightweight web and image search interface." },
+      { property: "og:title", content: "simple brow" },
+      { property: "og:description", content: "Simple lightweight web and image search interface." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { id: "app-favicon", rel: "icon", href: DEFAULT_LOGO },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=block,featured_seasonal_and_gifts,lock",
+      },
+      { rel: "stylesheet", href: "/simple-brow.css" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+// The page is drawn by the original simple brow script into #atas and #halaman.
 function Index() {
+  useEffect(() => {
+    void import("@/legacy/simple-brow").then((m) => m.startSimpleBrow());
+  }, []);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <div id="atas" suppressHydrationWarning />
+      <div id="halaman" suppressHydrationWarning />
+      <noscript>enable javascript to run simple brow.</noscript>
+    </>
   );
 }

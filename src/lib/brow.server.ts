@@ -274,7 +274,7 @@ export async function fetchGoogleSuggestions(
   return [];
 }
 
-async function readLimited(res: Response, maxBytes: number): Promise<Uint8Array | null> {
+async function readLimited(res: Response, maxBytes: number): Promise<Uint8Array<ArrayBuffer> | null> {
   if (!res.body) return null;
   const reader = res.body.getReader();
   const chunks: Uint8Array[] = [];
@@ -290,7 +290,7 @@ async function readLimited(res: Response, maxBytes: number): Promise<Uint8Array 
     chunks.push(chunk.value);
   }
   if (!total) return null;
-  const body = new Uint8Array(total);
+  const body = new Uint8Array(new ArrayBuffer(total));
   let offset = 0;
   for (const chunk of chunks) {
     body.set(chunk, offset);
@@ -392,7 +392,7 @@ export function isValidPublicDomain(raw: string): string | null {
 
 export async function fetchFaviconBuffer(
   domain: string,
-): Promise<{ body: Uint8Array; contentType: string } | null> {
+): Promise<{ body: Uint8Array<ArrayBuffer>; contentType: string } | null> {
   const url = "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(domain) + "&sz=64";
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 4000);
@@ -419,7 +419,7 @@ export async function fetchFaviconBuffer(
 
 export async function fetchSafeImageBuffer(
   startUrl: string,
-): Promise<{ body: Uint8Array; contentType: string } | null> {
+): Promise<{ body: Uint8Array<ArrayBuffer>; contentType: string } | null> {
   let current = isSafeHttpUrl(startUrl);
   if (!current) return null;
 

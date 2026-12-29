@@ -3,6 +3,7 @@
 // Original simple brow client script, kept as-is. Only spinnerM3() was changed
 // to draw the Material 3 Expressive loading indicator.
 import { M3Animator, getMorphedShape, drawIndicator, setupCanvas } from "@alerix/m3-loading-indicator";
+import { aiAnswer } from "./ai-answer";
 
 let started = false;
 
@@ -1486,6 +1487,37 @@ export function startSimpleBrow() {
     induk.append(a);
   }
 
+  /* ---------- jawaban ai (algoritma grafkata, sumber: semua web di menu web) ---------- */
+
+  function kotakAi(kata, items, lebar) {
+    var t = tabel({ width: lebar });
+    t.insertRow().insertCell().height = 16;
+    var sel = t.insertRow().insertCell();
+    sel.setAttribute("bgcolor", WARNA);
+    sel.style.padding = "10px 12px";
+    var judul = el("div");
+    judul.append(el("font", "ai", { size: "2", color: "#aaaaaa" }));
+    var isi = el("div");
+    isi.style.marginTop = "6px";
+    isi.append(el("font", "thinking…", { size: "2", color: "#aaaaaa" }));
+    sel.append(judul, isi);
+    aiAnswer(kata, items).then(function (jawab) {
+      isi.textContent = "";
+      if (!jawab) {
+        isi.append(el("font", "not enough sources for an ai answer", { size: "2", color: "#aaaaaa" }));
+        return;
+      }
+      isi.append(el("font", jawab.text, { size: "3", color: "#e8e8e8" }));
+      var kaki = el("div");
+      kaki.style.marginTop = "8px";
+      kaki.append(el("font",
+        "from " + jawab.sources + " websites in web" + (jawab.translated ? "" : " (translation unavailable)"),
+        { size: "2", color: "#aaaaaa" }));
+      sel.append(kaki);
+    });
+    return t;
+  }
+
   function halamanCari(h, kata) {
     var lebar = Math.min(680, lebarWadah());
     var info = el("div");
@@ -1497,6 +1529,7 @@ export function startSimpleBrow() {
 
     info.append(el("font", hasilWeb.length + " results for \"" + kata + "\"", { size: "2", color: "#c0c0c0" }));
     h.append(info);
+    h.append(kotakAi(kata, hasilWeb, lebar));
 
     hasilWeb.forEach(function (d) {
       var safeUrl = urlAman(d.url);

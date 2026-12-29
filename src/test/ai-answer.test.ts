@@ -1,6 +1,6 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
-import { buildArticles, splitForTranslate, translateToIndonesian } from "@/legacy/ai-answer";
+import { buildArticles, splitForTranslate } from "@/legacy/ai-answer";
 
 describe("ai answer sources", () => {
   it("uses every web result that has text, not one fixed site", () => {
@@ -18,22 +18,5 @@ describe("ai answer sources", () => {
     expect(chunks.length).toBeGreaterThan(1);
     expect(chunks.every((c) => c.length <= 300)).toBe(true);
     expect(chunks.join("")).toBe(text);
-  });
-});
-
-describe("ai answer translation", () => {
-  afterEach(() => vi.unstubAllGlobals());
-
-  it("uses the google-translate-api-x backup when Google Translate in the browser fails", async () => {
-    const calls: string[] = [];
-    vi.stubGlobal("fetch", async (url: string) => {
-      calls.push(url);
-      if (url.startsWith("https://translate.googleapis.com")) {
-        return new Response("Sorry", { status: 429 });
-      }
-      return new Response(JSON.stringify({ text: "Lebah membuat madu." }), { status: 200 });
-    });
-    expect(await translateToIndonesian("Bees make honey.")).toBe("Lebah membuat madu.");
-    expect(calls[1]).toBe("/api/translate");
   });
 });

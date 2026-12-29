@@ -59,36 +59,10 @@ async function translateChunk(chunk: string): Promise<string> {
   return out;
 }
 
-// Backup: the google-translate-api-x library, run by the app's own server.
-async function translateChunkWithLibrary(chunk: string): Promise<string> {
-  const res = await fetch("/api/translate", {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-requested-with": "simple-brow" },
-    body: JSON.stringify({ text: chunk }),
-  });
-  if (!res.ok) throw new Error("translate library " + res.status);
-  const data: unknown = await res.json();
-  const out =
-    data && typeof data === "object" && "text" in data && typeof data.text === "string"
-      ? data.text
-      : "";
-  if (!out.trim()) throw new Error("translate library empty");
-  return out;
-}
-
 export async function translateToIndonesian(text: string): Promise<string> {
   const out: string[] = [];
-  let useLibrary = false;
   for (const chunk of splitForTranslate(text)) {
-    if (!useLibrary) {
-      try {
-        out.push((await translateChunk(chunk)).trim());
-        continue;
-      } catch {
-        useLibrary = true;
-      }
-    }
-    out.push((await translateChunkWithLibrary(chunk)).trim());
+    out.push((await translateChunk(chunk)).trim());
   }
   return out.join(" ");
 }

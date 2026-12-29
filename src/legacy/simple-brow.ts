@@ -1496,7 +1496,7 @@ export function startSimpleBrow() {
     sel.setAttribute("bgcolor", WARNA);
     sel.style.padding = "10px 12px";
     var judul = el("div");
-    judul.append(el("font", "ai", { size: "2", color: "#aaaaaa" }));
+    judul.append(el("font", "browbro ai", { size: "2", color: "#aaaaaa" }));
     var isi = el("div");
     isi.style.marginTop = "6px";
     isi.append(el("font", "thinking…", { size: "2", color: "#aaaaaa" }));
@@ -1510,9 +1510,7 @@ export function startSimpleBrow() {
       isi.append(el("font", jawab.text, { size: "3", color: "#e8e8e8" }));
       var kaki = el("div");
       kaki.style.marginTop = "8px";
-      kaki.append(el("font",
-        "from " + jawab.sources + " websites in web" + (jawab.translated ? "" : " (translation unavailable)"),
-        { size: "2", color: "#aaaaaa" }));
+      kaki.append(el("font", "the answer is not always correct", { size: "2", color: "#aaaaaa" }));
       sel.append(kaki);
     });
     return t;

@@ -15,6 +15,7 @@ import { Route as ApiImgRouteImport } from './routes/api/img'
 import { Route as ApiOgRouteImport } from './routes/api/og'
 import { Route as ApiSearchRouteImport } from './routes/api/search'
 import { Route as ApiSuggestRouteImport } from './routes/api/suggest'
+import { Route as ApiTranslateRouteImport } from './routes/api/translate'
 import { Route as ApiSettingsLockRouteImport } from './routes/api/settings.lock'
 import { Route as ApiSettingsSetupRouteImport } from './routes/api/settings.setup'
 import { Route as ApiSettingsStatusRouteImport } from './routes/api/settings.status'
@@ -50,6 +51,11 @@ const ApiSuggestRoute = ApiSuggestRouteImport.update({
   path: '/api/suggest',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTranslateRoute = ApiTranslateRouteImport.update({
+  id: '/api/translate',
+  path: '/api/translate',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiSettingsLockRoute = ApiSettingsLockRouteImport.update({
   id: '/api/settings/lock',
   path: '/api/settings/lock',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/api/og': typeof ApiOgRoute
   '/api/search': typeof ApiSearchRoute
   '/api/suggest': typeof ApiSuggestRoute
+  '/api/translate': typeof ApiTranslateRoute
   '/api/settings/lock': typeof ApiSettingsLockRoute
   '/api/settings/setup': typeof ApiSettingsSetupRoute
   '/api/settings/status': typeof ApiSettingsStatusRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/api/og': typeof ApiOgRoute
   '/api/search': typeof ApiSearchRoute
   '/api/suggest': typeof ApiSuggestRoute
+  '/api/translate': typeof ApiTranslateRoute
   '/api/settings/lock': typeof ApiSettingsLockRoute
   '/api/settings/setup': typeof ApiSettingsSetupRoute
   '/api/settings/status': typeof ApiSettingsStatusRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/api/og': typeof ApiOgRoute
   '/api/search': typeof ApiSearchRoute
   '/api/suggest': typeof ApiSuggestRoute
+  '/api/translate': typeof ApiTranslateRoute
   '/api/settings/lock': typeof ApiSettingsLockRoute
   '/api/settings/setup': typeof ApiSettingsSetupRoute
   '/api/settings/status': typeof ApiSettingsStatusRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/api/og'
     | '/api/search'
     | '/api/suggest'
+    | '/api/translate'
     | '/api/settings/lock'
     | '/api/settings/setup'
     | '/api/settings/status'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/api/og'
     | '/api/search'
     | '/api/suggest'
+    | '/api/translate'
     | '/api/settings/lock'
     | '/api/settings/setup'
     | '/api/settings/status'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/api/og'
     | '/api/search'
     | '/api/suggest'
+    | '/api/translate'
     | '/api/settings/lock'
     | '/api/settings/setup'
     | '/api/settings/status'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   ApiOgRoute: typeof ApiOgRoute
   ApiSearchRoute: typeof ApiSearchRoute
   ApiSuggestRoute: typeof ApiSuggestRoute
+  ApiTranslateRoute: typeof ApiTranslateRoute
   ApiSettingsLockRoute: typeof ApiSettingsLockRoute
   ApiSettingsSetupRoute: typeof ApiSettingsSetupRoute
   ApiSettingsStatusRoute: typeof ApiSettingsStatusRoute
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSuggestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/translate': {
+      id: '/api/translate'
+      path: '/api/translate'
+      fullPath: '/api/translate'
+      preLoaderRoute: typeof ApiTranslateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/settings/lock': {
       id: '/api/settings/lock'
       path: '/api/settings/lock'
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiOgRoute: ApiOgRoute,
   ApiSearchRoute: ApiSearchRoute,
   ApiSuggestRoute: ApiSuggestRoute,
+  ApiTranslateRoute: ApiTranslateRoute,
   ApiSettingsLockRoute: ApiSettingsLockRoute,
   ApiSettingsSetupRoute: ApiSettingsSetupRoute,
   ApiSettingsStatusRoute: ApiSettingsStatusRoute,

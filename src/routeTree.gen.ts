@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiFaviconRouteImport } from './routes/api/favicon'
 import { Route as ApiImgRouteImport } from './routes/api/img'
 import { Route as ApiOgRouteImport } from './routes/api/og'
+import { Route as ApiReadRouteImport } from './routes/api/read'
 import { Route as ApiSearchRouteImport } from './routes/api/search'
 import { Route as ApiSuggestRouteImport } from './routes/api/suggest'
 import { Route as ApiTranslateRouteImport } from './routes/api/translate'
@@ -39,6 +40,11 @@ const ApiImgRoute = ApiImgRouteImport.update({
 const ApiOgRoute = ApiOgRouteImport.update({
   id: '/api/og',
   path: '/api/og',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiReadRoute = ApiReadRouteImport.update({
+  id: '/api/read',
+  path: '/api/read',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSearchRoute = ApiSearchRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/api/favicon': typeof ApiFaviconRoute
   '/api/img': typeof ApiImgRoute
   '/api/og': typeof ApiOgRoute
+  '/api/read': typeof ApiReadRoute
   '/api/search': typeof ApiSearchRoute
   '/api/suggest': typeof ApiSuggestRoute
   '/api/translate': typeof ApiTranslateRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/api/favicon': typeof ApiFaviconRoute
   '/api/img': typeof ApiImgRoute
   '/api/og': typeof ApiOgRoute
+  '/api/read': typeof ApiReadRoute
   '/api/search': typeof ApiSearchRoute
   '/api/suggest': typeof ApiSuggestRoute
   '/api/translate': typeof ApiTranslateRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/api/favicon': typeof ApiFaviconRoute
   '/api/img': typeof ApiImgRoute
   '/api/og': typeof ApiOgRoute
+  '/api/read': typeof ApiReadRoute
   '/api/search': typeof ApiSearchRoute
   '/api/suggest': typeof ApiSuggestRoute
   '/api/translate': typeof ApiTranslateRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/api/favicon'
     | '/api/img'
     | '/api/og'
+    | '/api/read'
     | '/api/search'
     | '/api/suggest'
     | '/api/translate'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/api/favicon'
     | '/api/img'
     | '/api/og'
+    | '/api/read'
     | '/api/search'
     | '/api/suggest'
     | '/api/translate'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/api/favicon'
     | '/api/img'
     | '/api/og'
+    | '/api/read'
     | '/api/search'
     | '/api/suggest'
     | '/api/translate'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   ApiFaviconRoute: typeof ApiFaviconRoute
   ApiImgRoute: typeof ApiImgRoute
   ApiOgRoute: typeof ApiOgRoute
+  ApiReadRoute: typeof ApiReadRoute
   ApiSearchRoute: typeof ApiSearchRoute
   ApiSuggestRoute: typeof ApiSuggestRoute
   ApiTranslateRoute: typeof ApiTranslateRoute
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/api/og'
       fullPath: '/api/og'
       preLoaderRoute: typeof ApiOgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/read': {
+      id: '/api/read'
+      path: '/api/read'
+      fullPath: '/api/read'
+      preLoaderRoute: typeof ApiReadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/search': {
@@ -260,6 +280,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiFaviconRoute: ApiFaviconRoute,
   ApiImgRoute: ApiImgRoute,
   ApiOgRoute: ApiOgRoute,
+  ApiReadRoute: ApiReadRoute,
   ApiSearchRoute: ApiSearchRoute,
   ApiSuggestRoute: ApiSuggestRoute,
   ApiTranslateRoute: ApiTranslateRoute,

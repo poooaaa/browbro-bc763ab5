@@ -616,3 +616,110 @@ export async function readPassword(request: Request): Promise<string> {
     return "";
   }
 }
+
+/* ---------- page reader for browbro ai ---------- */
+
+const MAX_PAGE_BYTES = 350 * 1024;
+const MAX_PAGE_TEXT = 3200;
+
+function decodeTextEntities(input: string): string {
+  return decodeHtmlEntities(input)
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&(?:mdash|#8212|#x2014);/gi, "—")
+    .replace(/&(?:ndash|#8211|#x2013);/gi, "–")
+    .replace(/&(?:rsquo|lsquo|#8217|#8216|#x2019|#x2018);/gi, "'")
+    .replace(/&(?:rdquo|ldquo|#8220|#8221|#x201c|#x201d);/gi, '"')
+    .replace(/&(?:hellip|#8230);/gi, "…")
+    .replace(/&#(\d{2,6});/g, (_m, code: string) => {
+      const n = Number(code);
+      return n > 31 && n < 0x10ffff ? String.fromCodePoint(n) : " ";
+    })
+    .replace(/&[a-z]{2,8};/gi, " ");
+}
+
+// Readable paragraphs of an HTML page: menus, scripts and short fragments are left out.
+export function extractPageText(html: string, maxChars = MAX_PAGE_TEXT): string {
+  const body = html
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(
+      /<(script|style|noscript|template|svg|nav|footer|header|aside|form|figure|button|select)\b[\s\S]*?<\/\1>/gi,
+      " ",
+    );
+  const out: string[] = [];
+  let total = 0;
+  const pattern = /<p\b[^>]*>([\s\S]*?)<\/p>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(body)) !== null) {
+    const text = decodeTextEntities((match[1] ?? "").replace(/<[^>]+>/g, " "))
+      .replace(/\[\s*\d+\s*\]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (text.length < 70 || text.split(" ").length < 10) continue;
+    if (!/[.!?]["')\]]?$/.test(text)) continue;
+    out.push(text);
+    total += text.length + 2;
+    if (total >= maxChars) break;
+  }
+  return out.join("\n\n").slice(0, maxChars);
+}
+
+export async function fetchPageText(startUrl: string, timeoutMs = 4000): Promise<string> {
+  let current = isSafeHttpUrl(startUrl);
+  if (!current) return "";
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      if (!(await assertPublicHost(current))) return "";
+      const res: Response = await fetch(current.href, {
+        method: "GET",
+        redirect: "manual",
+        signal: controller.signal,
+        headers: {
+          "User-Agent":
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+          Accept: "text/html,application/xhtml+xml",
+          "Accept-Language": "en,id;q=0.8",
+        },
+      });
+      if (res.status >= 300 && res.status < 400) {
+        const location = res.headers.get("location");
+        await res.body?.cancel().catch(() => {});
+        if (!location) return "";
+        let next: URL | null = null;
+        try {
+          next = isSafeHttpUrl(new URL(location, current.href).href);
+        } catch {
+          return "";
+        }
+        if (!next) return "";
+        current = next;
+        continue;
+      }
+      if (!res.ok || !res.body) return "";
+      const contentType = (res.headers.get("content-type") || "").toLowerCase();
+      if (!contentType.includes("text/html") && !contentType.includes("application/xhtml")) {
+        await res.body.cancel().catch(() => {});
+        return "";
+      }
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder("utf-8", { fatal: false });
+      let html = "";
+      let totalBytes = 0;
+      while (totalBytes < MAX_PAGE_BYTES) {
+        const chunk = await reader.read();
+        if (chunk.done) break;
+        totalBytes += chunk.value.byteLength;
+        html += decoder.decode(chunk.value, { stream: true });
+      }
+      await reader.cancel().catch(() => {});
+      html += decoder.decode();
+      return extractPageText(html);
+    }
+    return "";
+  } catch {
+    return "";
+  } finally {
+    clearTimeout(timer);
+  }
+}
